@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From MYP to DP: Writing a Comparative Essay</title>
+<style>
+:root{--ink:#1d2a24;--muted:#5b6b63;--bg:#f3f6f2;--card:#fff;--line:#dbe3dc;--accent:#2f6b4f;--accent-soft:#e7f1ea;--dp:#3b4f8f;--dp-soft:#eaeef9;--term:#c8641a;--warn:#b3412a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+h1,h2,h3,h4,.bar,.btn,.eyebrow,table,label,select,.marks,.status,.chip,summary,.tag{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:1.9rem;line-height:1.2;margin:.2em 0 .5em}
+h2{font-size:1.45rem;margin:.2em 0 .6em}
+h3{font-size:1.1rem;margin:1.4em 0 .5em}
+h4{font-size:1rem;margin:1em 0 .3em}
+.bar{position:sticky;top:0;z-index:10;background:var(--dp);color:#fff;font-size:.92rem}
+.bar-in{max-width:920px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem}
+.bar .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.wrap{max-width:920px;margin:0 auto;padding:18px 14px 60px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px;margin:0 0 18px}
+.eyebrow{display:inline-block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dp);font-weight:700}
+.muted{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:2px solid var(--accent);border-radius:8px;padding:8px 14px;font-size:.92rem;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:var(--accent-soft)}
+.dp th{background:var(--dp-soft)}
+textarea,input[type=text],select{width:100%;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;border:1px solid #b9c7bd;border-radius:8px;padding:8px 10px;background:#fcfdfc;color:var(--ink)}
+select{padding:6px 8px}
+textarea{resize:vertical;margin:4px 0 8px}
+textarea[readonly]{background:#f2f5f2}
+.namefield{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0 14px}
+.namefield input{max-width:360px}
+.steps{padding-left:1.3em}.steps li{margin:4px 0}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0;background:#fafcfa}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.passage p{margin:.7em 0;font-size:.97rem}
+.pn{display:inline-block;min-width:1.7em;font:700 .8rem system-ui,sans-serif;color:var(--accent);vertical-align:2px}
+.callout{background:var(--dp-soft);border-left:5px solid var(--dp);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.callout p{margin:.4em 0}
+.example{background:#fff8ec;border:1px solid #f0dcb8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:.97rem}
+.example p{margin:.5em 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.tA{background:#e3f0e8;color:#235a3f}.tB{background:#e6eaf7;color:#33468a}.tH{background:#fde8d6;color:#9b4a10}.tE{background:#f3e6f5;color:#6c2f7a}.tG{background:#fff2c7;color:#7a5a00}
+.anno p{margin:.45em 0;line-height:1.7}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.93rem;background:#fff}
+.box b{font-family:system-ui,sans-serif}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+.side{border-radius:8px;padding:8px 10px;font-size:.95rem}
+.sideA{background:#eef6f0}.sideB{background:#eef1fa}
+.side small{display:block;font:700 .72rem system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;opacity:.75}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.selects label{font-size:.85rem;color:var(--muted)}
+.model{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:8px 0 4px;font-size:.97rem}
+.model p{margin:.4em 0}
+.checkpoint{font:600 .92rem system-ui,sans-serif;color:var(--warn);margin-top:18px}
+.scaffold{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 20px;background:var(--accent-soft);border-radius:10px;padding:14px 16px;font-size:.95rem}
+.scaffold ul,.scaffold ol{margin:6px 0 0;padding-left:1.2em;display:grid;gap:4px}
+.starters li{font-style:italic}
+.essay-box{min-height:190px}
+.preview{background:#fbfbf7;border:1px dashed #b9b29a;border-radius:10px;padding:10px 14px;margin:8px 0;font-style:italic;min-height:3em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:.9rem;background:#fff;cursor:pointer}
+.chip input{margin:0}
+.checklist label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:.95rem}
+.checklist input{margin-top:5px}
+.status{background:var(--accent-soft);border-radius:8px;padding:10px 14px}
+.missing{color:var(--warn)}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin:8px 0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-play{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;font:700 1.05rem system-ui,sans-serif;background:#0b0f14 center/cover no-repeat;background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url("https://i.ytimg.com/vi/Xj5nH5JtJAQ/hqdefault.jpg")}
+@media (max-width:640px){.sheet{padding:18px 16px}body{font-size:16px}.pair,.selects{grid-template-columns:1fr}}
+@media print{.bar,.btn,.vid{display:none}.sheet{border:0}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <strong>From MYP to DP: the comparative essay</strong>
+  <div class="meta">
+    <span id="progress">Essay: 0 of 4 paragraphs</span>
+    <span id="phase">Not started</span>
+    <span id="clock">45:00</span>
+    <button class="btn ghost" id="timerBtn" type="button">Start timer</button>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<header class="sheet">
+  <span class="eyebrow">MYP 5 English Language and Literature · bridge to IB DP</span>
+  <h1>Finding the overlaps: writing a DP-style comparative essay</h1>
+  <div class="namefield"><label for="studentName"><b>Your name</b></label><input id="studentName" data-save type="text" autocomplete="name" placeholder="First and last name"></div>
+  <p>Last lesson you compared a blog post about snow leopards with a TED-Ed video about the takhi horse. Today you go deeper and compare them the way DP English Language and Literature students do. You will learn how to <b>find overlaps</b> between two texts, choose a <b>global issue</b> and <b>concepts</b> as your lens, build a <b>comparative thesis</b>, and write <b>integrated</b> paragraphs.</p>
+  <p><b>By minute 42 you will have a complete four-paragraph essay.</b> Your work saves automatically in this browser. At the end, press <b>Download all responses</b> and upload the Word file to <b>Toddle</b>. Work on your own and do not use AI.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Time</th><th>Step</th><th>What you do</th></tr></thead>
+    <tbody>
+      <tr><td>0 to 2</td><td>Start</td><td>Type your name and press <b>Start timer</b>.</td></tr>
+      <tr><td>2 to 7</td><td>Step 1: the DP toolkit</td><td>Learn how DP comparison differs from MYP: global issue, concepts, What/How/Why.</td></tr>
+      <tr><td>7 to 15</td><td>Step 2: overlap finder</td><td>Sort eight pairs of details from the two texts.</td></tr>
+      <tr><td>15 to 19</td><td>Step 3: lens and thesis</td><td>Choose your global issue and concepts, then build your thesis.</td></tr>
+      <tr><td>19 to 39</td><td>Step 4: write the essay</td><td>Introduction, two integrated body paragraphs, conclusion.</td></tr>
+      <tr><td>39 to 42</td><td>Step 5: polish</td><td>Check your essay against the DP criteria.</td></tr>
+      <tr><td>42 to 45</td><td>Submit</td><td>Download all responses and upload them to Toddle.</td></tr>
+    </tbody>
+  </table></div>
+  <details>
+    <summary>Reread Text A: "The Ghost Has a Family Too" (blog post)</summary>
+    <div class="passage">
+      <p><span class="pn">1</span>When I was eleven, a snow leopard killed nine of our goats in one night. I remember my father standing in the pen at dawn, not shouting, not crying, just counting. Nine goats meant a month of food and the money for my sister's school books. That evening he said what every herder in our valley said: "The ghost has to go."</p>
+      <p><span class="pn">2</span>We call the snow leopard the ghost because you almost never see it. You see its tracks in the snow, the scrape marks on a rock, the goat that is missing in the morning. For most of my childhood I believed the mountains would be safer without it. Nobody in a city office had ever lost nine goats.</p>
+      <p><span class="pn">3</span>Then, when I was nineteen, a small team of scientists came to our valley. They brought cameras, notebooks and a single question: "What would it take for you to stop hunting the cat?" My father laughed. Then he gave them an honest answer: "Pay us when it eats our animals."</p>
+      <p><span class="pn">4</span>That answer became a plan. Every family in the valley now pays a small amount into a shared fund each year. When a snow leopard kills livestock, the fund pays the family back. In return, the whole valley makes a promise: no traps, no poison, no rifles pointed at the ridge. If anyone breaks the promise, every family loses its payments.</p>
+      <p><span class="pn">5</span>I am now one of the valley's rangers. I check the camera traps every month, and I still cannot believe what they show. Last winter we filmed a mother with two cubs walking past the same rock where my father once set a trap. Seven years ago, our cameras recorded three adult snow leopards. This year we counted eleven.</p>
+      <p><span class="pn">6</span>Visitors from other countries sometimes ask why we do not simply move the snow leopards to a protected park, or breed them in zoos. I understand the question. But a cat in a zoo cannot do the work it does here. The snow leopard hunts the wild sheep and goats that would otherwise eat every plant on the slopes. Take the ghost away and the whole mountain changes.</p>
+      <p><span class="pn">7</span>I will not pretend it is easy. The fund is small. Some winters the payments arrive late, and tempers rise. Young men in the next valley still sell skins to traders who drive in from the border. Conservation, I have learned, is a promise that has to be kept every single day, by people who have every reason to break it.</p>
+      <p><span class="pn">8</span>My father is old now. Last spring I showed him the camera footage of the cubs. He watched it three times without speaking. Then he said, "So the ghost has a family too." It was the closest he would ever come to an apology, and I have never been prouder of him.</p>
+    </div>
+  </details>
+  <details>
+    <summary>Rewatch Text B: "Can zoos save species from extinction?" (TED-Ed video, about 5 minutes)</summary>
+    <div class="vid" id="vid"><button type="button" class="vid-play" id="vidPlay"><span>▶ Play the video here</span><small style="font-weight:400">If it stays blank, use the link below.</small></button></div>
+    <p class="muted"><a href="https://www.youtube.com/watch?v=Xj5nH5JtJAQ" target="_blank" rel="noopener">Watch on YouTube</a>. Only rewatch short parts today. Use your notes from last lesson.</p>
+  </details>
+</header>
+
+<section class="sheet" id="step1">
+  <span class="eyebrow">Minutes 2 to 7 · Step 1</span>
+  <h2>The DP toolkit: how comparison changes after MYP</h2>
+  <div class="tbl dp"><table>
+    <thead><tr><th></th><th>MYP 5 (Task 1E)</th><th>DP English A Lang &amp; Lit (Paper 2, HL essay, Individual Oral)</th></tr></thead>
+    <tbody>
+      <tr><td><b>What you compare</b></td><td>Content, purpose, audience and some techniques</td><td>How each creator's <b>choices</b> build meaning about a <b>global issue</b>, seen through <b>concepts</b></td></tr>
+      <tr><td><b>Structure</b></td><td>Similarity paragraph, difference paragraph</td><td><b>Integrated</b> paragraphs: every paragraph discusses both texts around one idea</td></tr>
+      <tr><td><b>Best kind of point</b></td><td>"Both texts are about..." / "Text A is..., Text B is..."</td><td><b>Similarity inside difference</b>: the same idea, explored in different ways and for different ends</td></tr>
+      <tr><td><b>Ending a paragraph</b></td><td>Effect on the audience</td><td>Effect, plus what the comparison <b>reveals</b> about the global issue</td></tr>
+      <tr><td><b>Assessed on</b></td><td>Criteria A to D (analysing, organizing, producing text, using language)</td><td>A: knowledge, understanding and interpretation · B: analysis and evaluation · C: focus and organization · D: language</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Tool 1: the global issue</h3>
+  <p>In DP, a <b>global issue</b> is a problem that matters across the world, is felt in everyday local lives, and connects different texts. Both of today's texts are set in <b>Mongolia</b>, but the issue they share is global:</p>
+  <div class="callout"><p><b>Possible global issue:</b> Who is responsible for the survival of endangered species: the local communities who live beside wild animals, or distant institutions such as scientists, charities and zoos?</p>
+  <p class="muted">DP field of inquiry: environment and science (also culture, identity and community).</p></div>
+
+  <h3>Tool 2: the seven DP concepts</h3>
+  <p>DP students use seven course concepts as lenses. Each one helps you notice a different overlap.</p>
+  <div class="grid4">
+    <div class="box"><b>Perspective</b><br>Whose point of view? Insider or outsider? Who is heard, who is silent?</div>
+    <div class="box"><b>Representation</b><br>How are the animals and people portrayed? What labels are used ("ghost", "wild")?</div>
+    <div class="box"><b>Transformation</b><br>What changes: an attitude, a species, a place, a meaning?</div>
+    <div class="box"><b>Identity</b><br>What makes a herder a herder, or a horse "wild"?</div>
+    <div class="box"><b>Culture</b><br>Local knowledge, names and traditions versus outside institutions.</div>
+    <div class="box"><b>Communication</b><br>How do form and medium (blog, animation) shape the message?</div>
+    <div class="box"><b>Creativity</b><br>Inventive choices: framing, structure, imagery, animation.</div>
+  </div>
+
+  <h3>Tool 3: What / How / Why</h3>
+  <p>Every overlap you find can sit on one of three levels. The richest DP comparisons connect all three.</p>
+  <div class="grid4">
+    <div class="box"><b>WHAT</b> (content and ideas)<br>themes, events, settings, arguments</div>
+    <div class="box"><b>HOW</b> (authorial choices)<br>voice, structure, imagery, labels, visuals, endings</div>
+    <div class="box"><b>WHY</b> (purpose and context)<br>audience, text type, time and place, the issue</div>
+  </div>
+  <div class="example">
+    <b>The four relationships between two details</b>
+    <p><b>Echoes:</b> the same idea, handled in a similar way. <i>Useful, but often obvious.</i></p>
+    <p><b>Same idea, different method:</b> the same idea, handled in a different way. <i>The richest DP point. Aim for these.</i></p>
+    <p><b>Contrasts:</b> the texts take opposite positions or produce opposite effects.</p>
+    <p><b>Complicates:</b> one text adds a problem or doubt that changes how we read the other.</p>
+  </div>
+</section>
+
+<section class="sheet" id="step2">
+  <span class="eyebrow">Minutes 7 to 15 · Step 2</span>
+  <h2>Overlap finder</h2>
+  <p>Each card puts a detail from Text A next to a detail from Text B. For each card, choose the <b>concept</b> that best connects them and the <b>relationship</b> between them. Then press <b>Check</b> to see an explanation. Work quickly: about one minute per card. Star the two cards you would most like to write about.</p>
+  <div id="overlaps"></div>
+  <p class="checkpoint">Checkpoint, minute 15: move on to Step 3, even if you have not finished every card.</p>
+</section>
+
+<section class="sheet" id="step3">
+  <span class="eyebrow">Minutes 15 to 19 · Step 3</span>
+  <h2>Choose your lens and build your thesis</h2>
+  <h3>A. Your global issue</h3>
+  <p>Use the one in the toolkit, or write your own version in one sentence.</p>
+  <textarea id="gi" data-save rows="2" placeholder="Who is responsible for the survival of endangered species..."></textarea>
+  <h3>B. Your two concepts</h3>
+  <p>Pick the two concepts that came up most often on the cards you starred.</p>
+  <div class="chips" id="conceptChips"></div>
+
+  <h3>C. Build your comparative thesis</h3>
+  <p>A DP thesis names the shared issue, then shows <b>how each text approaches it differently</b>, and ends with an <b>insight</b>. Fill in the four parts in your own words. Your thesis assembles below as you type.</p>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td style="width:34%"><b>1. Shared issue</b><br><span class="muted">Both texts explore...</span></td><td><textarea id="t1" data-save rows="2" placeholder="who should take responsibility for..."></textarea></td></tr>
+      <tr><td><b>2. How Text A does it</b><br><span class="muted">choice + idea</span></td><td><textarea id="t2" data-save rows="2" placeholder="uses an insider's first-person voice and... to suggest that..."></textarea></td></tr>
+      <tr><td><b>3. How Text B does it</b><br><span class="muted">choice + idea</span></td><td><textarea id="t3" data-save rows="2" placeholder="uses a detached narrator and... to suggest that..."></textarea></td></tr>
+      <tr><td><b>4. Insight</b><br><span class="muted">what the comparison reveals</span></td><td><textarea id="t4" data-save rows="2" placeholder="Together, they reveal that..."></textarea></td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted" style="margin-bottom:0"><b>Your thesis so far:</b></p>
+  <div class="preview" id="thesisPreview">Start typing in the table above.</div>
+  <button class="btn ghost reveal" type="button" data-model="thesisModel" data-inputs="#t1,#t2,#t3,#t4" disabled>Check my thesis</button>
+  <div class="model" id="thesisModel" hidden>
+    <b>Model thesis</b>
+    <p>Both texts explore who should take responsibility for the survival of endangered species in Mongolia. While the blog post uses an insider's first-person voice and a circular structure framed by a father's words to suggest that a species survives when the people who live beside it change their minds, the TED-Ed video uses a detached narrator and an open ending to suggest that even a successful rescue by distant zoos leaves us uncertain about what "wild" means. Together, they reveal that saving a species is as much about human attitudes and definitions as it is about numbers.</p>
+    <p class="muted">Notice: the thesis does not list techniques. It links each technique to an idea, and it ends with an insight that goes beyond either text alone.</p>
+  </div>
+</section>
+
+<section class="sheet" id="step4">
+  <span class="eyebrow">Minutes 19 to 39 · Step 4</span>
+  <h2>Write the essay</h2>
+  <p><b>Essay question:</b> Compare and contrast how the two texts present the responsibility for saving an endangered species.</p>
+
+  <h3>How an integrated DP paragraph works</h3>
+  <p>Study this model body paragraph. The colour tags show the job each sentence does. Your body paragraphs should follow the same moves.</p>
+  <div class="example anno">
+    <p><span class="tag tG">TOPIC</span>Both texts are concerned with who has the right to speak for endangered animals, yet they position their audiences in opposite places.
+    <span class="tag tA">TEXT A</span>The blog post is told entirely from the inside: the ranger-writer's memory of his father "just counting" the dead goats makes the reader feel the herders' loss before the snow leopard's value, and the pointed line "Nobody in a city office had ever lost nine goats" quietly criticises distant decision-makers.
+    <span class="tag tH">HINGE</span>Where Text A closes the distance between reader and herder, Text B keeps it open.
+    <span class="tag tB">TEXT B</span>The TED-Ed video relies on a calm third-person narrator and simple animation to tell more than a century of history from above, so the viewer watches the takhi being taken to foreign zoos and later returned, without hearing from the Mongolian herders who share their land.
+    <span class="tag tE">EVALUATE</span>This difference in perspective reveals that conservation stories are shaped by who tells them: Text A presents survival as a local promise, while Text B presents it as a project managed by institutions far away.</p>
+    <p class="muted"><b>The five moves:</b> topic sentence about both texts (concept + issue) → Text A: evidence, choice, effect → hinge sentence → Text B: evidence, choice, effect → evaluation: what the comparison reveals.</p>
+  </div>
+
+  <h3>Comparative language bank</h3>
+  <div class="scaffold">
+    <div><b>Verbs that compare precisely</b><ul><li>echoes, mirrors, parallels</li><li>inverts, overturns, challenges</li><li>complicates, unsettles, questions</li><li>extends, deepens, reframes</li><li>diverges from, counterbalances</li></ul></div>
+    <div><b>Hinge phrases</b><ul class="starters"><li>Where Text A..., Text B...</li><li>If Text A answers..., Text B...</li><li>Yet the similarity is only partial:</li><li>Both texts..., but to different ends:</li><li>This contrast is sharpened by...</li><li>Text B approaches the same idea from...</li></ul></div>
+    <div><b>Effect verbs</b><ul><li>positions the reader as...</li><li>invites / distances / unsettles</li><li>foregrounds / sidelines</li><li>humanises / abstracts</li><li>reassures / provokes</li></ul></div>
+  </div>
+
+  <div id="essay"></div>
+  <p class="checkpoint">Checkpoint, minute 39: stop writing and move to Step 5.</p>
+</section>
+
+<section class="sheet" id="step5">
+  <span class="eyebrow">Minutes 39 to 42 · Step 5</span>
+  <h2>Polish against the DP criteria</h2>
+  <p>Reread your essay. Tick each box only if it is true. If it is not, fix it now: small fixes count.</p>
+  <div class="checklist" id="checklist"></div>
+</section>
+
+<section class="sheet" id="finish">
+  <span class="eyebrow">Minutes 42 to 45</span>
+  <h2>Submit your work on Toddle</h2>
+  <ol class="steps">
+    <li>Check that your <b>name</b> is filled in at the top of this page.</li>
+    <li>Press <b>Download all responses</b>. A Word file with your essay and planning will be saved.</li>
+    <li>Open <b>Toddle</b>, find this lesson's assignment, upload the Word file and press <b>Submit</b>.</li>
+  </ol>
+  <p class="status" id="status"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px">
+    <button class="btn" id="dlBtn" type="button">Download all responses</button>
+    <button class="btn ghost" id="copyBtn" type="button">Copy all my answers</button>
+  </div>
+  <p class="muted" id="copyMsg">If the download does not work, press Copy all my answers and paste them into the Toddle assignment instead.</p>
+  <textarea id="copyArea" hidden readonly aria-label="All your answers"></textarea>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+const CONCEPTS=["Perspective","Representation","Transformation","Identity","Culture","Communication","Creativity"];
+const RELS=["Echoes","Same idea, different method","Contrasts","Complicates"];
+
+const OVERLAPS=[
+ {a:'"Nobody in a city office had ever lost nine goats." (paragraph 2)',b:'Collectors take the takhi from Mongolia to zoos abroad; decades later, zoos send their descendants back.',
+  c:"Perspective",r:"Same idea, different method",level:"WHY",
+  m:'Both texts raise the question of who decides the fate of a species: the people who live with it, or institutions far away. Text A answers from the inside, with resentment towards distant officials. Text B tells the story from the outside, where foreign collectors and zoos make the key decisions. Same issue, opposite viewpoints.'},
+ {a:'"A cat in a zoo cannot do the work it does here." (paragraph 6)',b:'The title question: "Can zoos save species from extinction?"',
+  c:"Communication",r:"Contrasts",level:"WHAT",
+  m:'The two texts almost talk to each other. Text B asks whether zoos can save species and shows that they kept the takhi alive. Text A doubts it: a snow leopard in a zoo survives, but it no longer protects the mountain\'s plants by hunting. Together they suggest that "saving" a species can mean keeping it alive, or keeping it doing its job in the wild. (Representation or Transformation would also work.)'},
+ {a:'The label "the ghost": first an enemy ("The ghost has to go"), finally family ("So the ghost has a family too").',b:'The question of whether zoo-bred takhi are truly "wild".',
+  c:"Representation",r:"Same idea, different method",level:"HOW",
+  m:'Both texts show that the words we use for an animal shape how we treat it. Text A changes the meaning of one label, "ghost", from threat to family, to show a change of heart. Text B questions a label, "wild", to show that even a scientific success depends on definitions. One text transforms a word; the other unsettles a word. (Identity would also work.)'},
+ {a:'Circular structure: the father\'s words open, turn and close the post; it ends with resolution and pride.',b:'The video ends by leaving the viewer with an open question.',
+  c:"Creativity",r:"Contrasts",level:"HOW",
+  m:'Text A uses a closed, circular structure, so the reader finishes with emotional resolution: the father has changed. Text B ends open, so the viewer finishes uncertain and thinking. The endings match the purposes: a charity blog wants readers to feel hope and support the work; an educational video wants viewers to keep questioning.'},
+ {a:'First-person voice of a young ranger: memories, emotions, family.',b:'Calm third-person narrator and animation covering more than a century.',
+  c:"Perspective",r:"Contrasts",level:"HOW",
+  m:'The first-person voice brings the reader close and humanises the conflict between herders and snow leopards. The third-person narrator gives authority and distance, so the viewer sees the whole history of a species from above. Close-up and wide-angle: one text shows how conservation feels, the other how it unfolds over time.'},
+ {a:'"I will not pretend it is easy." The fund is small and skins are still sold (paragraph 7).',b:'Returning the takhi raises new problems and doubts.',
+  c:"Transformation",r:"Echoes",level:"WHAT",
+  m:'Both texts refuse a simple happy ending. Text A admits the plan is fragile; Text B shows that even a successful return raises questions. This shared honesty makes both texts more trustworthy, and suggests that conservation is a process of change that never quite finishes.'},
+ {a:'Camera-trap footage: the cubs walking past "the same rock where my father once set a trap".',b:'Animation recreates a history that was never filmed.',
+  c:"Communication",r:"Same idea, different method",level:"HOW",
+  m:'Both texts are about making the hidden visible. The snow leopard is a "ghost" that is almost never seen, until camera traps reveal a family. The takhi\'s disappearance happened long ago, so the video uses animation to let us see it. In both, seeing changes understanding: the father changes his mind after watching the footage three times.'},
+ {a:'The mountains of western Mongolia; a story told over about seven years.',b:'The steppes of Mongolia; a story told over more than a century.',
+  c:"Culture",r:"Same idea, different method",level:"WHY",
+  m:'Both texts are set in Mongolia, which makes them easy to compare through the DP area of exploration "time and space". Text A is local and recent, focused on one valley and one family. Text B covers a much longer time and many countries. The same country gives two very different scales: one community versus a whole species.'}];
+
+document.getElementById('overlaps').innerHTML=OVERLAPS.map((o,i)=>`<div class="card">
+  <p style="margin:0 0 6px;font:700 .95rem system-ui,sans-serif">Card ${i+1} <label style="float:right;font-weight:400;font-size:.88rem"><input type="checkbox" id="star${i}" data-save> ★ I might write about this</label></p>
+  <div class="pair"><div class="side sideA"><small>Text A: blog post</small>${o.a}</div><div class="side sideB"><small>Text B: video</small>${o.b}</div></div>
+  <div class="selects">
+    <div><label for="oc${i}">Concept that connects them</label><select id="oc${i}" data-save><option value="">Choose...</option>${CONCEPTS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+    <div><label for="or${i}">Relationship</label><select id="or${i}" data-save><option value="">Choose...</option>${RELS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  </div>
+  <button class="btn ghost reveal" type="button" style="margin-top:8px" data-model="om${i}" data-inputs="#oc${i},#or${i}" data-all="1" disabled>Check</button>
+  <div class="model" id="om${i}" hidden><p><b>Suggested:</b> ${o.c} · ${o.r} · level: ${o.level}</p><p>${o.m}</p><p class="muted">Other answers can be valid if you can justify them.</p></div>
+</div>`).join('');
+
+document.getElementById('conceptChips').innerHTML=CONCEPTS.map((c,i)=>`<label class="chip"><input type="checkbox" id="cc${i}" data-save> ${c}</label>`).join('');
+
+const FOCUS={
+ "Perspective: insiders and outsiders":'Both texts are concerned with who has the right to speak for endangered animals, yet they position their audiences in opposite places. The blog post is told entirely from the inside: the ranger-writer\'s memory of his father "just counting" the dead goats makes the reader feel the herders\' loss first, and the pointed line "Nobody in a city office had ever lost nine goats" quietly criticises distant decision-makers. Where Text A closes the distance between reader and herder, Text B keeps it open. The TED-Ed video relies on a calm third-person narrator and simple animation to tell more than a century of history from above, so the viewer watches the takhi being taken to foreign zoos and later returned, without hearing from the people who share their land. This difference in perspective reveals that conservation stories are shaped by who tells them: Text A presents survival as a local promise, while Text B presents it as a project managed by institutions far away.',
+ "Representation: the power of labels":'Both texts suggest that the words used for an animal shape how humans treat it, but they handle labels in different ways. In Text A, the herders\' name for the snow leopard, "the ghost", first represents an invisible enemy in the short, final sentence "The ghost has to go". By the last paragraph the same label is transformed: "So the ghost has a family too" turns the threat into something like a relative, and the father\'s changed words mark his changed attitude. Text B approaches the same idea from a scientific angle. Instead of transforming a label, the video unsettles one, asking whether horses bred for generations in zoos can still be called "wild". This comparison reveals that saving a species is partly a battle over meaning: Text A shows a label softening into acceptance, while Text B shows a label becoming harder to trust.',
+ "Structure: resolution and open endings":'Both texts follow a journey from loss to return, yet their structures lead their audiences to very different places. Text A has a circular structure framed by the father\'s words: his cold "The ghost has to go" in the opening paragraph is answered by "So the ghost has a family too" in the last, so the reader experiences a complete emotional arc ending in pride. This closure suits a charity blog, which wants readers to feel that support produces results. Yet the similarity is only partial, because Text B refuses to close. After showing the takhi returned to Mongolia, the video leaves the viewer with questions about what has really been saved, which suits an educational text designed to make learners think. The contrast reveals that the shape of a story shapes our response to the issue: resolution invites hope and action, while an open ending invites doubt and reflection.',
+ "Transformation: a success that is never finished":'Both texts present conservation as a transformation that is real but fragile. In Text A, the change is measured in numbers and feelings: the cameras show "three adult snow leopards" growing to "eleven", and a father learns to see the animal differently. However, the writer immediately undercuts any easy triumph with "I will not pretend it is easy", listing late payments and skins still sold to traders. Text B echoes this honesty on a far larger scale. The takhi\'s return from zoos to Mongolia is a remarkable reversal of extinction, but the video complicates the victory by questioning how "wild" the returned horses are. Together, the texts reveal that saving a species is less a single rescue than an ongoing process, which makes both texts more convincing than a simple success story would be.'};
+const FOCUS_KEYS=Object.keys(FOCUS);
+
+const ESSAY=[
+ {id:"e0",h:"Paragraph 1: Introduction",tip:"4 to 5 sentences · about 4 minutes",
+  include:["Open with the global issue in your own words (not a question, not a dictionary definition).","Name both texts with their text types, creators and audiences.","State your thesis (from Step 3, improved if you can).","Preview your two body paragraphs through your concepts."],
+  starters:['Across the world, the survival of endangered species depends on...','This tension is explored in "The Ghost Has a Family Too", a blog post written by... for..., and in TED-Ed\'s animated video "Can zoos save species from extinction?", aimed at...','While..., ...','Through the lenses of ... and ..., this essay examines how...'],
+  model:'Across the world, the survival of endangered species increasingly depends on decisions made by people who may never see the animals they are trying to save. This tension is explored in "The Ghost Has a Family Too", a blog post written by a young ranger for the readers of a wildlife charity\'s website, and in TED-Ed\'s animated video "Can zoos save species from extinction?", written by Nigel Rothfels for a global audience of learners. While the blog post uses an insider\'s voice and a circular structure to suggest that a species survives when local attitudes change, the video uses a detached narrator and an open ending to suggest that even a successful rescue by distant zoos raises difficult questions. Through the lenses of perspective and representation, this essay examines how each text constructs responsibility for saving a species.'},
+ {id:"e1",h:"Paragraph 2: Integrated body paragraph 1",tip:"5 to 7 sentences · about 7 minutes",focus:true,
+  include:["TOPIC: one idea about both texts (a concept + the issue).","TEXT A: short quotation, the choice behind it, its effect.","HINGE: a sentence that turns from Text A to Text B.","TEXT B: precise detail (narration, image, structure), the choice, its effect.","EVALUATE: what the comparison reveals about the issue."],
+  starters:['Both texts are concerned with..., yet...','In Text A, the writer\'s choice of... in "..." positions the reader to...','Where Text A..., Text B...','The video\'s use of... invites the viewer to...','This difference reveals that...']},
+ {id:"e2",h:"Paragraph 3: Integrated body paragraph 2",tip:"5 to 7 sentences · about 7 minutes",focus:true,
+  include:["Use a different concept from paragraph 2.","Same five moves: topic, Text A, hinge, Text B, evaluate.","Push for 'same idea, different method' or 'complicates'.","Mention purpose or audience (blog for a charity, video for learners) at least once."],
+  starters:['The texts also explore... through...','Text A ... by..., which...','Yet the similarity is only partial:','Text B approaches the same idea from...','Together, the texts suggest that...']},
+ {id:"e3",h:"Paragraph 4: Conclusion",tip:"3 to 4 sentences · about 3 minutes",
+  include:["Do not summarise paragraph by paragraph: synthesise (what do the texts show together?).","Return to the global issue and your concepts.","End with a wider insight: why does this comparison matter beyond these two texts?","No new quotations."],
+  starters:['Ultimately, both texts reveal that...','Whereas the blog post..., the video...','Read together, they suggest that...','This matters because...'],
+  model:'Ultimately, both texts reveal that saving an endangered species is never only a scientific task, because it depends on who tells the story and what words they use. Whereas the blog post places responsibility in the hands of a community whose attitudes are transformed, the video shows distant institutions rescuing a species while unsettling the very idea of what is "wild". Read together, they suggest that the most lasting conservation may need both: the resources of science and the commitment of the people who share the land. This matters because the voices that are heard in conservation stories may decide which species, and which communities, have a future.'}];
+
+document.getElementById('essay').innerHTML=ESSAY.map(p=>`<div class="card">
+  <h3 style="margin-top:4px">${p.h} <span class="marks">(${p.tip})</span></h3>
+  ${p.focus?`<label for="${p.id}f" class="muted" style="font-size:.9rem">Choose the focus for this paragraph</label><select id="${p.id}f" data-save style="margin-bottom:8px"><option value="">Choose a focus...</option>${FOCUS_KEYS.map(k=>`<option>${k}</option>`).join('')}<option>My own focus</option></select>`:''}
+  <div class="scaffold">
+    <div><b>Include:</b><ol>${p.include.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    <div><b>Sentence starters:</b><ul class="starters">${p.starters.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  </div>
+  <label class="muted" for="${p.id}" style="font-size:.9rem">Write your paragraph here</label>
+  <textarea id="${p.id}" class="essay-box" data-save rows="9"></textarea>
+  <p class="muted" style="font-size:.85rem;margin:0" id="${p.id}wc">0 words</p>
+  <button class="btn ghost reveal" type="button" data-model="${p.id}-m" data-inputs="#${p.id}" disabled>Check this paragraph</button>
+  <div class="model" id="${p.id}-m" hidden><b>Model paragraph</b><p id="${p.id}-mt">${p.model||''}</p></div></div>`).join('');
+
+const CHECKS=[
+ ["A","My introduction names the global issue and both texts with their text types."],
+ ["A","My thesis says how each text approaches the issue differently, and ends with an insight."],
+ ["B","Every body paragraph has evidence from both texts (a quotation from Text A, a precise detail from Text B)."],
+ ["B","I name authorial choices (voice, structure, labels, visuals, endings) and explain their effects."],
+ ["B","Each body paragraph ends by evaluating what the comparison reveals."],
+ ["C","Every body paragraph is integrated: it discusses both texts around one idea."],
+ ["C","Each body paragraph uses a different concept, and my conclusion synthesises rather than repeats."],
+ ["D","I use precise comparative verbs (echoes, complicates, reframes...) and hinge phrases."],
+ ["D","I write in the present tense, refer to 'the writer' and 'the narrator', and avoid 'I think'."]];
+document.getElementById('checklist').innerHTML=CHECKS.map((c,i)=>`<label><input type="checkbox" id="ck${i}" data-save> <span><b>Criterion ${c[0]}:</b> ${c[1]}</span></label>`).join('');
+
+// Save / restore
+const KEY='myp-dp-comparative-conservation-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function store(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+let state=load();state.f=state.f||{};state.r=state.r||[];
+const getV=el=>el.type==='checkbox'?el.checked:el.value;
+const fields=[...document.querySelectorAll('[data-save]')];
+fields.forEach(el=>{
+  const v=state.f[el.id];
+  if(v!=null){if(el.type==='checkbox')el.checked=!!v;else el.value=v;}
+  el.addEventListener(el.tagName==='SELECT'||el.type==='checkbox'?'change':'input',()=>{state.f[el.id]=getV(el);store(state);refreshButtons();updateAll();});
+});
+const reveals=[...document.querySelectorAll('.reveal')];
+const inputsFor=b=>[...document.querySelectorAll(b.dataset.inputs)];
+const filled=i=>String(i.value||'').trim()!=='';
+function ready(b){const ins=inputsFor(b);return b.dataset.all?ins.every(filled):ins.some(filled)}
+function fillFocusModel(p){
+  if(!p.focus) return;
+  const f=document.getElementById(p.id+'f').value;
+  document.getElementById(p.id+'-mt').textContent=FOCUS[f]||'You chose your own focus, so here is one model to compare against. '+FOCUS[FOCUS_KEYS[0]];
+}
+function lock(b){
+  const p=ESSAY.find(x=>x.id+'-m'===b.dataset.model); if(p) fillFocusModel(p);
+  document.getElementById(b.dataset.model).hidden=false;
+  inputsFor(b).forEach(i=>{if(i.tagName==='SELECT')i.disabled=true;else i.readOnly=true;});
+  if(p&&p.focus) document.getElementById(p.id+'f').disabled=true;
+  b.disabled=true;b.textContent='Model shown';
+}
+function refreshButtons(){reveals.forEach(b=>{if(!state.r.includes(b.dataset.model)) b.disabled=!ready(b);});}
+reveals.forEach(b=>{
+  if(state.r.includes(b.dataset.model)) lock(b);
+  b.addEventListener('click',()=>{if(!ready(b))return;state.r.push(b.dataset.model);store(state);lock(b);});
+});
+refreshButtons();
+
+const wc=t=>t.trim()?t.trim().split(/\s+/).length:0;
+function chosenConcepts(){return CONCEPTS.filter((c,i)=>document.getElementById('cc'+i).checked)}
+function thesisText(){
+  const v=id=>document.getElementById(id).value.trim().replace(/[.\s]+$/,'');
+  const [a,b,c,d]=['t1','t2','t3','t4'].map(v);
+  if(!a&&!b&&!c&&!d) return '';
+  return `Both texts explore ${a||'...'}. While the blog post ${b||'...'}, the TED-Ed video ${c||'...'}. ${d?d.charAt(0).toUpperCase()+d.slice(1)+'.':'...'}`;
+}
+function updateAll(){
+  const t=thesisText();document.getElementById('thesisPreview').textContent=t||'Start typing in the table above.';
+  let words=0,done=0;
+  ESSAY.forEach(p=>{const n=wc(document.getElementById(p.id).value);words+=n;if(n>=20)done++;document.getElementById(p.id+'wc').textContent=n+' words';});
+  document.getElementById('progress').textContent=`Essay: ${done} of 4 paragraphs · ${words} words`;
+  const cards=OVERLAPS.filter((o,i)=>document.getElementById('oc'+i).value&&document.getElementById('or'+i).value).length;
+  const name=document.getElementById('studentName').value.trim();
+  const ticks=CHECKS.filter((c,i)=>document.getElementById('ck'+i).checked).length;
+  document.getElementById('status').innerHTML=`${name?`Name: <b>${name.replace(/</g,'&lt;')}</b>.`:'<span class="missing">Your name is missing. Type it at the top of the page.</span>'} Overlap cards sorted: <b>${cards} of 8</b>. Essay: <b>${done} of 4</b> paragraphs (${words} words). Checklist: <b>${ticks} of ${CHECKS.length}</b>.`;
+}
+updateAll();
+
+// Timer
+const PHASES=[[2,'Start'],[7,'Step 1: DP toolkit'],[15,'Step 2: overlap finder'],[19,'Step 3: lens and thesis'],[23,'Write: introduction'],[30,'Write: body paragraph 1'],[37,'Write: body paragraph 2'],[39,'Write: conclusion'],[42,'Step 5: polish'],[45,'Download and upload to Toddle']];
+const TOTAL=45*60;let timerId=null;
+function elapsed(){return state.t0?Math.min(TOTAL,Math.floor((Date.now()-state.t0)/1000)+(state.acc||0)):(state.acc||0)}
+function tick(){
+  const e=elapsed(),left=TOTAL-e,m=Math.floor(left/60),s=left%60;
+  document.getElementById('clock').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const p=PHASES.find(x=>e/60<x[0]);
+  document.getElementById('phase').textContent=(state.t0||state.acc)?(left<=0?'Time is up: download and submit':'Now: '+(p?p[1]:'Submit')):'Not started';
+  if(left<=0&&timerId){clearInterval(timerId);timerId=null;}
+}
+function setBtn(){document.getElementById('timerBtn').textContent=state.t0?'Pause timer':(state.acc?'Resume timer':'Start timer')}
+document.getElementById('timerBtn').addEventListener('click',()=>{
+  if(state.t0){state.acc=elapsed();state.t0=null;clearInterval(timerId);timerId=null;}
+  else{state.t0=Date.now();timerId=setInterval(tick,1000);}
+  store(state);setBtn();tick();
+});
+if(state.t0) timerId=setInterval(tick,1000);
+setBtn();tick();
+
+// Collect
+const val=id=>(document.getElementById(id).value||'').trim();
+function essayTitle(p){return p.h+(p.focus&&val(p.id+'f')?' ('+val(p.id+'f')+')':'')}
+function plainText(){
+  const out=['From MYP to DP: comparative essay (saving a species)','Name: '+(val('studentName')||'(no name)'),''];
+  out.push('Overlap finder:');OVERLAPS.forEach((o,i)=>out.push(`Card ${i+1}${document.getElementById('star'+i).checked?' ★':''}: ${val('oc'+i)||'-'} / ${val('or'+i)||'-'}`));out.push('');
+  out.push('Global issue: '+(val('gi')||'(not written)'));out.push('Concepts: '+(chosenConcepts().join(', ')||'(none chosen)'));out.push('Thesis: '+(thesisText()||'(not written)'));out.push('');
+  out.push('ESSAY');out.push('');ESSAY.forEach(p=>{out.push(essayTitle(p));out.push(val(p.id)||'(not written)');out.push('');});
+  out.push('Checklist ticked: '+CHECKS.filter((c,i)=>document.getElementById('ck'+i).checked).map(c=>'Criterion '+c[0]).length+' of '+CHECKS.length);
+  return out.join('\n');
+}
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=plainText();const area=document.getElementById('copyArea');area.value=t;
+  try{await navigator.clipboard.writeText(t);document.getElementById('copyMsg').textContent='Copied. Paste your answers into the Toddle assignment.';}
+  catch(e){area.hidden=false;area.rows=12;area.select();document.getElementById('copyMsg').textContent='Select all the text in the box below, copy it and paste it into Toddle.';}
+});
+
+document.getElementById('dlBtn').addEventListener('click',async()=>{
+  const name=val('studentName');
+  if(!name&&!confirm('Your name is missing. Download anyway?')) return;
+  if(typeof docx==='undefined'){document.getElementById('copyMsg').textContent='The download is not available right now. Press Copy all my answers and paste them into Toddle.';return;}
+  const D=docx;
+  const para=(t,o={})=>new D.Paragraph({spacing:{after:120},children:[new D.TextRun({text:t,...o})]});
+  const H=(t,l)=>new D.Paragraph({heading:l,spacing:{before:240,after:120},children:[new D.TextRun(t)]});
+  const body=t=>t?t.split(/\n+/).map(l=>new D.Paragraph({spacing:{after:160,line:340},children:[new D.TextRun(l)]})):[para('(not written)',{italics:true,color:'777777'})];
+  const cell=(t,b)=>new D.TableCell({children:[new D.Paragraph({children:[new D.TextRun({text:t||'-',bold:!!b})]})]});
+  const kids=[];
+  kids.push(new D.Paragraph({heading:D.HeadingLevel.TITLE,children:[new D.TextRun('Comparative essay: saving a species')]}));
+  kids.push(para('Name: '+(name||'(no name)'),{bold:true}));
+  kids.push(para('Date: '+new Date().toLocaleDateString('en-GB')));
+  kids.push(para('Essay question: Compare and contrast how the two texts present the responsibility for saving an endangered species.',{italics:true}));
+  ESSAY.forEach(p=>{kids.push(H(essayTitle(p),D.HeadingLevel.HEADING_2));kids.push(...body(val(p.id)));});
+  const words=ESSAY.reduce((n,p)=>n+wc(val(p.id)),0);
+  kids.push(para('Word count: '+words,{italics:true,color:'555555'}));
+  kids.push(H('Planning',D.HeadingLevel.HEADING_1));
+  kids.push(para('Global issue: '+(val('gi')||'(not written)')));
+  kids.push(para('Concepts: '+(chosenConcepts().join(', ')||'(none chosen)')));
+  kids.push(para('Thesis: '+(thesisText()||'(not written)')));
+  kids.push(H('Overlap finder',D.HeadingLevel.HEADING_2));
+  kids.push(new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:[new D.TableRow({tableHeader:true,children:['Card','Concept','Relationship','Starred'].map(h=>cell(h,true))}),...OVERLAPS.map((o,i)=>new D.TableRow({children:[cell(String(i+1),true),cell(val('oc'+i)),cell(val('or'+i)),cell(document.getElementById('star'+i).checked?'Yes':'')]}))]}));
+  kids.push(H('DP criteria self-check',D.HeadingLevel.HEADING_2));
+  CHECKS.forEach((c,i)=>kids.push(para((document.getElementById('ck'+i).checked?'[x] ':'[ ] ')+'Criterion '+c[0]+': '+c[1])));
+  const doc=new D.Document({styles:{default:{document:{run:{font:'Calibri',size:24}}}},sections:[{children:kids}]});
+  try{
+    const blob=await D.Packer.toBlob(doc);
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='Comparative_Essay_Conservation_'+(name||'student').replace(/[^\p{L}\p{N}]+/gu,'_')+'.docx';
+    document.body.appendChild(a);a.click();a.remove();
+    document.getElementById('copyMsg').textContent='Downloaded. Now upload the Word file to Toddle.';
+  }catch(e){document.getElementById('copyMsg').textContent='The download did not work. Press Copy all my answers and paste them into Toddle.';}
+});
+
+document.getElementById('vidPlay').addEventListener('click',()=>{
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube.com/embed/Xj5nH5JtJAQ?autoplay=1&rel=0';
+  f.title='Can zoos save species from extinction? TED-Ed';
+  f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
+  const v=document.getElementById('vid');v.innerHTML='';v.appendChild(f);
+});
+</script>
+</body>
+</html>
