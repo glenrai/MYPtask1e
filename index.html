@@ -268,6 +268,15 @@ summary{cursor:pointer;font-weight:700;color:var(--accent)}
   <textarea id="copyArea" hidden readonly aria-label="All your answers"></textarea>
 </section>
 
+<section class="sheet" id="samples">
+  <span class="eyebrow">After you submit</span>
+  <h2>Sample essays</h2>
+  <p>Two full sample essays are waiting here. Each takes a different route through the same question. This button unlocks once you have downloaded your own responses, so your essay stays your own work.</p>
+  <p class="muted" id="sampleLockMsg">🔒 Locked: press <b>Download all responses</b> first.</p>
+  <button class="btn" id="sampleBtn" type="button" disabled>Show the sample essays</button>
+  <div id="sampleBox" hidden></div>
+</section>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
@@ -485,9 +494,36 @@ document.getElementById('dlBtn').addEventListener('click',async()=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download='Comparative_Essay_Conservation_'+(name||'student').replace(/[^\p{L}\p{N}]+/gu,'_')+'.docx';
     document.body.appendChild(a);a.click();a.remove();
-    document.getElementById('copyMsg').textContent='Downloaded. Now upload the Word file to Toddle.';
+    document.getElementById('copyMsg').textContent='Downloaded. Now upload the Word file to Toddle. The sample essays are now unlocked at the bottom of the page.';
+    state.dl=true;store(state);unlockSamples();
   }catch(e){document.getElementById('copyMsg').textContent='The download did not work. Press Copy all my answers and paste them into Toddle.';}
 });
+
+// Sample essays (unlocked after download)
+const SAMPLES=[
+ {title:"Sample essay 1: perspective and representation",
+  note:"Route: who tells the story, and the power of labels. Look for how every body paragraph moves through topic, Text A, hinge, Text B and evaluation.",
+  paras:[ESSAY[0].model,FOCUS["Perspective: insiders and outsiders"],FOCUS["Representation: the power of labels"],ESSAY[3].model]},
+ {title:"Sample essay 2: creativity (structure) and transformation",
+  note:"Route: how each text is shaped, and what kind of success it describes. Notice how the introduction previews these two concepts and the conclusion returns to them.",
+  paras:[
+   'Stories about endangered species are often told as rescues, with a clear danger and a happy ending, yet the reality of conservation is rarely so tidy. Two texts set in Mongolia test this pattern: "The Ghost Has a Family Too", a blog post written by a young ranger for a wildlife charity\'s website, and "Can zoos save species from extinction?", an animated TED-Ed video written by Nigel Rothfels for a global audience of learners. While the blog post uses a circular structure and a father\'s changing words to present conservation as a hard-won change of heart, the video moves through more than a century of history towards an open question, presenting even a successful rescue as incomplete. Through the lenses of creativity and transformation, this essay examines how the shape of each text shapes what "saving" a species means.',
+   FOCUS["Structure: resolution and open endings"],
+   FOCUS["Transformation: a success that is never finished"],
+   'Ultimately, both texts reveal that the way a conservation story is built changes the lesson its audience takes away. Whereas the blog post closes its circle with a father\'s quiet acceptance, inviting readers to believe that people can change, the video leaves its audience with an unanswered question, inviting them to doubt whether any rescue is ever complete. Read together, they suggest that transformation in conservation is real but never final: attitudes must keep changing, and definitions must keep being questioned. This matters because a story that ends too neatly may persuade us that the work is done, when for most endangered species it has only just begun.']}];
+const LABELS=["Introduction","Body paragraph 1","Body paragraph 2","Conclusion"];
+function unlockSamples(){
+  const b=document.getElementById('sampleBtn');b.disabled=false;
+  document.getElementById('sampleLockMsg').innerHTML='🔓 Unlocked. Compare the samples with your own essay: what did they do that you could borrow next time?';
+}
+document.getElementById('sampleBtn').addEventListener('click',()=>{
+  const box=document.getElementById('sampleBox');
+  box.innerHTML=SAMPLES.map(s=>`<div class="card"><h3 style="margin-top:4px">${s.title}</h3><p class="muted">${s.note}</p>${s.paras.map((p,i)=>`<h4>${LABELS[i]}</h4><p>${p}</p>`).join('')}<p class="muted" style="font-size:.85rem">About ${s.paras.reduce((n,p)=>n+wc(p),0)} words.</p></div>`).join('')+
+   `<div class="example"><b>Reflect (write this in your notebook)</b><p>1. Which move (topic, evidence, hinge, evaluation) is strongest in the samples and weakest in your essay?</p><p>2. Find one comparative verb or hinge phrase in a sample that you will use next time.</p><p>3. How is the samples' thesis different from yours?</p></div>`;
+  box.hidden=!box.hidden;
+  document.getElementById('sampleBtn').textContent=box.hidden?'Show the sample essays':'Hide the sample essays';
+});
+if(state.dl) unlockSamples();
 
 document.getElementById('vidPlay').addEventListener('click',()=>{
   const f=document.createElement('iframe');
